@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Registration</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(22, 101, 52, 0.15);
+            border-top: 5px solid #16a34a;
+            padding: 2.5rem 2rem;
+            width: 100%;
+            max-width: 480px;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            color: #14532d;
+            margin-bottom: 0.4rem;
+        }
+
+        .subtitle {
+            color: #4b7a5a;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #15803d;
+            margin-bottom: 0.4rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.6rem 0.85rem;
+            border: 1.5px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #2d3748;
+            transition: border-color 0.2s;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #16a34a;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+        }
+
+        /* Field-level error highlight */
+        input.input-error {
+            border-color: #e53e3e;
+        }
+
+        .errorlist {
+            list-style: none;
+            margin-top: 0.35rem;
+        }
+
+        .errorlist li {
+            font-size: 0.8rem;
+            color: #e53e3e;
+        }
+
+        /* Non-field errors banner */
+        .non-field-errors {
+            background: #fff5f5;
+            border: 1px solid #feb2b2;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.25rem;
+            list-style: none;
+        }
+
+        .non-field-errors li {
+            font-size: 0.875rem;
+            color: #c53030;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 0.75rem;
+            background: #16a34a;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        .btn-submit:hover {
+            background: #15803d;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Event Registration</h1>
+        <p class="subtitle">Fill in your details to register for the event.</p>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <ul class="non-field-errors">
+                    {% for error in form.non_field_errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <!-- Full Name -->
+            <div class="form-group">
+                <label for="{{ form.full_name.id_for_label }}">Full Name</label>
+                <input
+                    type="text"
+                    name="{{ form.full_name.html_name }}"
+                    id="{{ form.full_name.id_for_label }}"
+                    value="{{ form.full_name.value|default:'' }}"
+                    placeholder="e.g. Juan Dela Cruz"
+                    {% if form.full_name.errors %}class="input-error"{% endif %}
+                />
+                {% if form.full_name.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.full_name.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="{{ form.email.id_for_label }}">Email</label>
+                <input
+                    type="email"
+                    name="{{ form.email.html_name }}"
+                    id="{{ form.email.id_for_label }}"
+                    value="{{ form.email.value|default:'' }}"
+                    placeholder="yourname@gmail.com"
+                    {% if form.email.errors %}class="input-error"{% endif %}
+                />
+                {% if form.email.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.email.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <!-- Age -->
+            <div class="form-group">
+                <label for="{{ form.age.id_for_label }}">Age</label>
+                <input
+                    type="number"
+                    name="{{ form.age.html_name }}"
+                    id="{{ form.age.id_for_label }}"
+                    value="{{ form.age.value|default:'' }}"
+                    placeholder="Must be 18 or above"
+                    min="0"
+                    {% if form.age.errors %}class="input-error"{% endif %}
+                />
+                {% if form.age.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.age.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="{{ form.password.id_for_label }}">Password</label>
+                <input
+                    type="password"
+                    name="{{ form.password.html_name }}"
+                    id="{{ form.password.id_for_label }}"
+                    placeholder="At least 8 characters"
+                    {% if form.password.errors %}class="input-error"{% endif %}
+                />
+                {% if form.password.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.password.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn-submit">Register</button>
+        </form>
+    </div>
+</body>
+</html>
