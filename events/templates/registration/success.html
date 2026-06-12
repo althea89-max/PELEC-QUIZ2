@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Registration Successful</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            border-top: 5px solid #16a34a;
+            box-shadow: 0 4px 24px rgba(22,101,52,0.15);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        .checkmark { font-size: 3rem; margin-bottom: 1rem; }
+        h1 { color: #14532d; margin-bottom: 0.5rem; }
+        p  { color: #4b7a5a; }
+        a  {
+            display: inline-block;
+            margin-top: 1.5rem;
+            color: #16a34a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="checkmark">✅</div>
+        <h1>Registration Successful!</h1>
+        <p>You have been successfully registered for the event.</p>
+        <a href="{% url 'event_registration' %}">Register another</a>
+    </div>
+</body>
+</html>
